@@ -53,24 +53,23 @@ Open `simulator/index.html` in a browser. Click the knob to play, and scroll on 
 
 ## Bill of materials
 
-Also in [BOM.csv](BOM.csv). Prices are from the AliExpress cart, except the screws, filament and shipping, which are estimates.
+Also in [BOM.csv](BOM.csv). Prices are from the AliExpress cart, except the filament and shipping, which are estimates.
 
 | # | Part | Qty | Unit price | Total | Link |
 |---|------|-----|-----------|-------|------|
-| 1 | ESP32 dev board, WROOM-32, 30 pins, USB-C | 1 | $4.79 | $4.79 | [AliExpress](https://ar.aliexpress.com/item/1005006863895185.html) |
-| 2 | 2.8" ILI9341 screen, 320x240, SPI | 1 | $9.56 | $9.56 | [AliExpress](https://ar.aliexpress.com/item/1005004557916570.html) |
-| 3 | MAX98357A amplifier | 1 | $1.47 | $1.47 | [AliExpress](https://ar.aliexpress.com/item/1005007003802663.html) |
-| 4 | Speaker, 40 mm, 4 ohm, 3 W | 1 | $3.54 | $3.54 | [AliExpress](https://ar.aliexpress.com/item/1005009979197194.html) |
-| 5 | Rotary encoder KY-040 with knob | 1 | $2.37 | $2.37 | [AliExpress](https://ar.aliexpress.com/item/1005012374134834.html) |
-| 6 | 12 mm push button with wires, white | 1 | $1.72 | $1.72 | [AliExpress](https://ar.aliexpress.com/item/1005009203401227.html) |
-| 7 | 12 mm push button with wires, black | 1 | $1.74 | $1.74 | [AliExpress](https://ar.aliexpress.com/item/1005009203401227.html) |
-| 8 | Female-to-female jumper wires, 20 cm (40 pcs) | 1 | $2.67 | $2.67 | [AliExpress](https://ar.aliexpress.com/item/1005009533903770.html) |
-| 9 | Male-to-female jumper wires, 20 cm (40 pcs) | 1 | $1.99 | $1.99 | [AliExpress](https://ar.aliexpress.com/item/1005008997513936.html) |
-| 10 | Mini breadboard, 170 points | 1 | $1.72 | $1.72 | [AliExpress](https://ar.aliexpress.com/item/1005008325506901.html) |
-| 11 | M3 x 6 mm self-tapping screws | 1 | $1.13 | $1.13 | [AliExpress](https://ar.aliexpress.com/item/1005006918769111.html) |
-| 12 | 3D-printed case | 1 | $3.00 | $3.00 | printed from `hardware/stl/` |
-| 13 | Shipping (estimate) | 1 | $15.00 | $15.00 | |
-| | **Total including shipping** | | | **$50.70** | |
+| 1 | ESP32 dev board, WROOM-32, 30 pins, USB-C | 1 | $4.79 | $4.79 | [AliExpress](https://www.aliexpress.com/item/1005006863895185.html) |
+| 2 | 2.8" ILI9341 screen, 320x240, SPI | 1 | $9.56 | $9.56 | [AliExpress](https://www.aliexpress.com/item/1005004557916570.html) |
+| 3 | MAX98357A amplifier | 1 | $1.47 | $1.47 | [AliExpress](https://www.aliexpress.com/item/1005007003802663.html) |
+| 4 | Speaker, 40 mm, 4 ohm, 3 W | 1 | $3.51 | $3.51 | [AliExpress](https://www.aliexpress.com/item/1005009979197194.html) |
+| 5 | Rotary encoder KY-040 with knob | 1 | $2.05 | $2.05 | [AliExpress](https://www.aliexpress.com/item/1005012374134834.html) |
+| 6 | 12 mm push button with wires, white | 1 | $1.72 | $1.72 | [AliExpress](https://www.aliexpress.com/item/1005009203401227.html) |
+| 7 | 12 mm push button with wires, black | 1 | $1.74 | $1.74 | [AliExpress](https://www.aliexpress.com/item/1005009203401227.html) |
+| 8 | Male-to-female jumper wires, 20 cm (40 pcs) | 1 | $1.99 | $1.99 | [AliExpress](https://www.aliexpress.com/item/1005008997513936.html) |
+| 9 | Mini breadboard, 170 points | 1 | $1.62 | $1.62 | [AliExpress](https://www.aliexpress.com/item/1005008325506901.html) |
+| 10 | M3 x 6 mm self-tapping screws (50 pcs) | 1 | $2.23 | $2.23 | [AliExpress](https://www.aliexpress.com/item/1005009385119995.html) |
+| 11 | 3D-printed case | 1 | $3.00 | $3.00 | printed from `hardware/stl/` |
+| 12 | Shipping (estimate) | 1 | $15.00 | $15.00 | |
+| | **Total including shipping** | | | **$48.68** | |
 
 You also need a USB-C cable, and a soldering iron for the amplifier pins, the speaker and the button wires.
 

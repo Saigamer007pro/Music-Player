@@ -1,15 +1,14 @@
 Item,Part,Qty,Unit price (USD),Total (USD),Link,Notes
-1,ESP32 dev board; WROOM-32; 30 pins; USB-C,1,4.79,4.79,https://ar.aliexpress.com/item/1005006863895185.html,AED 17.59; option: Type C; classic ESP32 only, not S3 or C3
-2,2.8in ILI9341 screen; 320x240; SPI,1,9.56,9.56,https://ar.aliexpress.com/item/1005004557916570.html,AED 35.11; option: ILI9341 NO Touch
-3,MAX98357A amplifier,1,1.47,1.47,https://ar.aliexpress.com/item/1005007003802663.html,AED 5.39; option: 1PCS
-4,Speaker; 40 mm; 4 ohm; 3 W,1,3.54,3.54,https://ar.aliexpress.com/item/1005009979197194.html,AED 12.99; option: 4R3W 40mm
-5,Rotary encoder KY-040 with knob,1,2.37,2.37,https://ar.aliexpress.com/item/1005012374134834.html,AED 8.69; option: 1 PCS
-6,12 mm push button with wires; white,1,1.72,1.72,https://ar.aliexpress.com/item/1005009203401227.html,AED 6.30; option: White 20cm Line
-7,12 mm push button with wires; black,1,1.74,1.74,https://ar.aliexpress.com/item/1005009203401227.html,AED 6.39; option: black 20cm Line
-8,Female-to-female jumper wires; 20 cm (40 pcs),1,2.67,2.67,https://ar.aliexpress.com/item/1005009533903770.html,AED 9.80
-9,Male-to-female jumper wires; 20 cm (40 pcs),1,1.99,1.99,https://ar.aliexpress.com/item/1005008997513936.html,AED 7.30; options: Male to Female + 20CM
-10,Mini breadboard; 170 points,1,1.72,1.72,https://ar.aliexpress.com/item/1005008325506901.html,AED 6.31; shares the GND and 3V3 pins
-11,M3 x 6 mm self-tapping screws,1,1.13,1.13,https://ar.aliexpress.com/item/1005006918769111.html,AED 4.16; uses 8; price is an estimate and 6 mm was out of stock on Dec 19
-12,3D-printed case (2 parts),1,3.00,3.00,,Filament estimate
-13,Shipping (estimate),1,15.00,15.00,,Estimate; may be lower at checkout
-,Total including shipping,,,50.70,,AliExpress cart prices on Dec 19 2026; 1 USD = 3.6725 AED
+1,ESP32 dev board; WROOM-32; 30 pins; USB-C,1,4.79,4.79,https://www.aliexpress.com/item/1005006863895185.html,AED 17.59; option: Type C; classic ESP32 only, not S3 or C3
+2,2.8in ILI9341 screen; 320x240; SPI,1,9.56,9.56,https://www.aliexpress.com/item/1005004557916570.html,AED 35.11; option: ILI9341 NO Touch
+3,MAX98357A amplifier,1,1.47,1.47,https://www.aliexpress.com/item/1005007003802663.html,AED 5.39; option: 1PCS
+4,Speaker; 40 mm; 4 ohm; 3 W,1,3.51,3.51,https://www.aliexpress.com/item/1005009979197194.html,AED 12.90; option: 4R3W 40mm
+5,Rotary encoder KY-040 with knob,1,2.05,2.05,https://www.aliexpress.com/item/1005012374134834.html,AED 7.53; option: 1 PCS
+6,12 mm push button with wires; white,1,1.72,1.72,https://www.aliexpress.com/item/1005009203401227.html,AED 6.30; option: White 20cm Line
+7,12 mm push button with wires; black,1,1.74,1.74,https://www.aliexpress.com/item/1005009203401227.html,AED 6.39; option: black 20cm Line
+8,Male-to-female jumper wires; 20 cm (40 pcs),1,1.99,1.99,https://www.aliexpress.com/item/1005008997513936.html,AED 7.30; options: Male to Female + 20CM
+9,Mini breadboard; 170 points,1,1.62,1.62,https://www.aliexpress.com/item/1005008325506901.html,AED 5.95; black; joins the wires and shares GND and 3V3
+10,M3 x 6 mm self-tapping screws (50 pcs),1,2.23,2.23,https://www.aliexpress.com/item/1005009385119995.html,AED 8.19; options: M3 (50pcs) + 6mm; uses 8
+11,3D-printed case (2 parts),1,3.00,3.00,,Filament estimate
+12,Shipping (estimate),1,15.00,15.00,,Estimate; the cart showed free shipping
+,Total including shipping,,,48.68,,AliExpress cart prices on Dec 19 2026; 1 USD = 3.6725 AED
