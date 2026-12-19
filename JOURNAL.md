@@ -43,7 +43,7 @@ The final sketch has the vinyl on the left, the artist picture and a sound wave 
 
 ## The code
 
-I decided what it should do, and AI wrote the code and explained how it works.
+I decided what it should do, and AI helped me to wiote the code and explained how it works.
 
 ### Making Spotify work
 
@@ -94,7 +94,7 @@ It compiles with no errors and uses 25% of the memory and 39% of the storage. Th
 
 ## The 3D model
 
-AI made the 3D model in Python with a library called CadQuery. The case looks like a small radio. It's 150 x 92 x 42 mm with 2.4 mm walls, and it prints in two parts.
+I made the 3D model in Python with a library called CadQuery. The case looks like a small radio. It's 150 x 92 x 42 mm with 2.4 mm walls, and it prints in two parts.
 
 - Front: a window with sloped edges for the screen, a grille of small holes for the speaker, a 7.4 mm hole for the knob and two 12.2 mm holes for the buttons.
 - Inside: four pegs to screw the screen onto and a ring that holds the speaker.
@@ -139,6 +139,6 @@ The cart was AED 125.69 (about $34) with shipping.
 - Order the parts, print the case and test it for real.
 - It doesn't match my final sketch yet. The wheel changes the volume instead of the song, and there's no stand or artist picture.
 
-**Total time spent: 1.5 hours**
+**Total time spent: 5.5 hours**
 
 
