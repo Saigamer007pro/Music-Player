@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Player simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 22px; padding: 20px;
+         background: #d9cfbd; color: #3a2f28; font: 15px/1.5 Georgia, serif; }
+  .device { width: min(760px, 100%); display: flex; gap: 22px; align-items: center; padding: 22px; border-radius: 16px;
+            background: #b9573a; box-shadow: inset 0 3px 0 #d27a5c, inset 0 -8px 0 #8f3f28, 0 18px 30px #5c43305c; }
+  canvas { flex: 1; min-width: 0; width: 100%; aspect-ratio: 4/3; image-rendering: pixelated; border-radius: 4px; outline: 8px solid #221a18; }
+  .side { width: 150px; display: grid; gap: 18px; justify-items: center; }
+  .grille { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(#5d2717 34%, transparent 38%) 0 0/14px 14px; }
+  .knob { width: 78px; height: 78px; border-radius: 50%; border: 0; background: #f0e4cd; box-shadow: 0 6px 0 #c5b594, 0 10px 14px #0005; cursor: pointer; position: relative; touch-action: none; }
+  .knob i { position: absolute; left: 36px; top: 8px; width: 6px; height: 22px; border-radius: 3px; background: #b9573a; }
+  .buttons { display: flex; gap: 14px; }
+  .buttons button { width: 48px; height: 36px; border: 0; border-radius: 8px; background: #f0e4cd; box-shadow: 0 5px 0 #c5b594; color: #3a2f28; cursor: pointer; }
+  button:active { transform: translateY(3px); }
+  button:focus-visible { outline: 3px solid #221a18; outline-offset: 3px; }
+  .help { max-width: 62ch; text-align: center; }
+  .help button { font: inherit; border: 1px solid #3a2f28; background: none; color: inherit; border-radius: 6px; padding: 4px 12px; cursor: pointer; margin-top: 8px; }
+  @media (max-width: 620px) { .device { flex-direction: column; } canvas { flex: none; } .grille { display: none; } }
+</style>
+</head>
+<body>
+<div class="device">
+  <canvas id="c" width="160" height="120" aria-label="Device screen"></canvas>
+  <div class="side">
+    <div class="grille"></div>
+    <button class="knob" id="knob" aria-label="Knob: click to play or pause, scroll for volume"><i></i></button>
+    <div class="buttons"><button id="prev" aria-label="Previous song">&#9664;&#9664;</button><button id="next" aria-label="Next song">&#9654;&#9654;</button></div>
+  </div>
+</div>
+<div class="help">Click the knob to play or pause, and scroll on it to change the volume. Keys: space, left and right for songs, up and down for volume.
+  <br><button id="bt">Disconnect phone</button></div>
+<script src="font.js"></script>
+<script>
+// Same drawing as src/Ui.cpp
+const CW = 160, CH = 120, BARS = 8, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), g = cv.getContext('2d'), img = g.createImageData(CW, CH);
+const buf = new Uint32Array(img.data.buffer);
+const dot = (x, y, c) => { if (x >= 0 && y >= 0 && x < CW && y < CH) buf[y * CW + x] = 0xFF000000 | (c & 255) << 16 | (c & 0xFF00) | c >> 16; };
+const rect = (x, y, w, h, c) => { w = Math.trunc(w); for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) dot(i, j, c); };
+const disc = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r) dot(cx + x, cy + y, c); };
+function line(x0, y0, x1, y1, t, c) {
+  const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))), h = t >> 1;
+  for (let i = 0; i <= n; i++) { const u = n ? i / n : 0; rect(Math.round(x0 + (x1 - x0) * u) - h, Math.round(y0 + (y1 - y0) * u) - h, t, t, c); }
+}
+const glyph = ch => { const c = ch.toUpperCase().charCodeAt(0); return c < 32 || c > 126 ? 31 : c - 32; };
+const width = (s, f = FONT_BIG, k = 1) => { let w = 0; for (const ch of s) w += (f.w[glyph(ch)] + 1) * k; return w ? w - k : 0; };
+function text(s, x, y, c, f = FONT_BIG, k = 1, l = 0, r = CW) {
+  for (const ch of s) {
+    const q = glyph(ch), w = f.w[q];
+    f.rows[q].forEach((row, j) => { for (let i = 0; i < w; i++) { const p = x + i * k; if (row >> (w - 1 - i) & 1 && p >= l && p + k <= r) rect(p, y + j * k, k, k, c); } });
+    x += (w + 1) * k;
+  }
+}
+const PALETTES = [
+  [0x1D1420, 0x2F2133, 0xF6E7CB, 0x8C7A86, 0xE8643C, 0xF2B544], [0x10202A, 0x1C3440, 0xE9F1E4, 0x7796A0, 0x3FB8AF, 0xF26B5E],
+  [0x1C2216, 0x2D3722, 0xF1EBCF, 0x8B9675, 0xD9A441, 0x7FB069], [0x251517, 0x3B2221, 0xF9E3D0, 0xA07A74, 0xE5446D, 0xF7A072],
+  [0x151A33, 0x232B4D, 0xE8E6FA, 0x7E85B5, 0x8C7BE8, 0x5AC8E0], [0x222020, 0x363230, 0xF4EFE6, 0x8D8781, 0xE04F39, 0xC9C2B4]];
+const RX = 44, RY = 46, RR = 40, LR = 14, AX = 94, AY = 14, AL = 54, AD = 59.36, PARKED = 52;
+const armFor = r => Math.acos((AD * AD + AL * AL - r * r) / (2 * AD * AL)) * 360 / TAU;
+function hash(s) { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return (h ^ h >>> 15) >>> 0; }
+
+const ui = { angle: 0, speed: 0, arm: PARKED, scrollT: 0, volumeT: 0, shown: new Array(BARS).fill(0), song: 0 };
+function record(p, seed) {
+  const pat = seed >>> 8 & 3;
+  for (let y = -RR; y <= RR; y++) for (let x = -RR; x <= RR; x++) {
+    const d2 = x * x + y * y; if (d2 > RR * RR + RR) continue;
+    let c;
+    if (d2 <= 2) c = p[0];
+    else if (d2 <= LR * LR + LR) {
+      let a = Math.atan2(y, x) - ui.angle; a -= Math.floor(a / TAU) * TAU;
+      const on = pat === 0 ? a < TAU / 2 : pat === 1 ? (a / TAU * 4 | 0) & 1 : pat === 2 ? (a / TAU * 12 | 0) & 1 : d2 > 60 && (a / TAU * 16 | 0) % 4 === 0;
+      c = on ? p[5] : p[4];
+    } else {
+      const r = Math.sqrt(d2) | 0, shine = (x * 3 > -y * 2 && x < -y && y < 0) || (x * 3 < -y * 2 && x > -y && y > 0);
+      c = r % 6 === 3 ? (shine ? 0x3A3842 : 0x24222B) : (shine ? 0x2C2A33 : 0x141318);
+      if (r >= RR - 1) c = 0x34323C;
+    }
+    dot(RX + x, RY + y, c);
+  }
+  dot(RX + Math.round(Math.cos(ui.angle) * 27), RY + Math.round(Math.sin(ui.angle) * 27), 0x5A5766);
+}
+function tonearm(p) {
+  const a = Math.atan2(RY - AY, RX - AX) - ui.arm * TAU / 360, c = Math.cos(a), s = Math.sin(a);
+  disc(AX, AY, 5, p[1]); line(AX - c * 7, AY - s * 7, AX, AY, 4, p[3]);
+  line(AX, AY, AX + c * (AL - 7), AY + s * (AL - 7), 2, p[2]);
+  line(AX + c * (AL - 7), AY + s * (AL - 7), AX + c * AL, AY + s * AL, 4, p[4]); disc(AX, AY, 2, p[2]);
+}
+const clock = ms => { const s = Math.min(5999, ms / 1000 | 0); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+function render(s, dt) {
+  const h = hash(s.title + s.artist); if (h !== ui.song) { ui.song = h; ui.scrollT = 0; }
+  const p = PALETTES[s.connected ? h % 6 : 0], spin = s.connected && s.playing;
+  ui.speed += ((spin ? 3.49 : 0) - ui.speed) * Math.min(1, dt * 2.5); ui.angle = (ui.angle + ui.speed * dt) % TAU;
+  const prog = s.dur ? Math.min(1, s.pos / s.dur) : 0;
+  ui.arm += ((spin ? armFor(38 - 19 * prog) : PARKED) - ui.arm) * Math.min(1, dt * 4);
+  for (let i = 0; i < BARS; i++) { const v = spin ? Math.min(1, Math.max(0, s.bars[i])) : 0; ui.shown[i] = v > ui.shown[i] ? v : Math.max(v, ui.shown[i] - dt * 1.8); }
+  ui.scrollT += dt; if (ui.volumeT > 0) ui.volumeT -= dt;
+  rect(0, 0, CW, CH, p[0]); record(p, h); tonearm(p);
+  if (ui.volumeT > 0) {
+    text('VOLUME', 104, 28, p[3], FONT_TINY); text(String((s.volume * 100 + 63) / 127 | 0), 104, 38, p[2], FONT_BIG, 3);
+    rect(104, 66, 53, 4, p[1]); rect(104, 66, 53 * s.volume / 127, 4, p[5]);
+  } else for (let i = 0; i < BARS; i++) { const lit = Math.round(ui.shown[i] * 11); for (let k = 0; k < 11; k++) rect(103 + i * 7, 70 - k * 4, 5, 3, k < lit ? (k > 7 ? p[4] : p[5]) : p[1]); }
+  if (!s.connected) { text('PAIR YOUR PHONE', 4, 92, p[2]); text('BLUETOOTH: MUSIC PLAYER', 4, 104, p[3], FONT_TINY); }
+  else {
+    text(s.playing ? 'PLAYING' : 'PAUSED', 104, 78, s.playing ? p[5] : p[3], FONT_TINY);
+    const t = s.title || 'READY TO PLAY', w = width(t);
+    if (w <= CW - 8) text(t, 4, 91, p[2]);
+    else { const o = ui.scrollT < 1.5 ? 0 : ((ui.scrollT - 1.5) * 22 | 0) % (w + 24); text(t, 4 - o, 91, p[2], FONT_BIG, 1, 4, CW - 4); text(t, 4 - o + w + 24, 91, p[2], FONT_BIG, 1, 4, CW - 4); }
+    text(s.artist, 4, 101, p[3], FONT_TINY, 1, 4, CW - 4);
+    text(clock(s.pos), 4, 111, p[3], FONT_TINY); const e = clock(s.dur); text(e, CW - 4 - width(e, FONT_TINY), 111, p[3], FONT_TINY);
+    rect(28, 112, 104, 3, p[1]); rect(28, 112, 104 * prog, 3, p[4]);
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// ---------------- Pretend phone: made-up songs with a tiny synth ----------------
+const SONGS = [
+  { title: 'Paper Planes at Midnight', artist: 'The Desk Lamps', dur: 94000, bpm: 92, root: 57, wave: 'triangle' },
+  { title: 'Cardamom', artist: 'Nadia & the Kettles', dur: 71000, bpm: 108, root: 60, wave: 'square' },
+  { title: 'Everything I Forgot to Pack for the Long Drive Home', artist: 'Slow Elevator', dur: 128000, bpm: 76, root: 52, wave: 'sine' },
+  { title: 'Static Garden', artist: 'Kilo Moth', dur: 83000, bpm: 124, root: 55, wave: 'sawtooth' },
+];
+const state = { connected: true, playing: false, title: '', artist: '', pos: 0, dur: 0, volume: 64, bars: new Array(BARS).fill(0) };
+let cur = 0, ac, master, analyser, step = 0, nextAt = 0, freq;
+function load(i) { cur = (i + SONGS.length) % SONGS.length; Object.assign(state, { title: SONGS[cur].title, artist: SONGS[cur].artist, dur: SONGS[cur].dur, pos: 0 }); step = 0; }
+function note(m, t, len, vol, wave) {
+  const o = ac.createOscillator(), v = ac.createGain(); o.type = wave; o.frequency.value = 440 * 2 ** ((m - 69) / 12);
+  v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.001, t + len); o.connect(v).connect(analyser); o.start(t); o.stop(t + len);
+}
+function synth() {
+  if (!ac || !state.playing || !state.connected) return;
+  const s = SONGS[cur], beat = 30 / s.bpm, scale = [0, 3, 5, 7, 10, 12, 15], chords = [0, -4, 3, -2];
+  if (nextAt < ac.currentTime) nextAt = ac.currentTime + 0.03;
+  while (nextAt < ac.currentTime + 0.12) {
+    const root = s.root + chords[(step >> 3) % 4], r = hash(s.title + step % 32);
+    if (step % 4 === 0) note(root - 12, nextAt, 0.5, 0.35, 'triangle');
+    if (step % 8 === 0) [0, 3, 7].forEach(n => note(root + n, nextAt, 1.1, 0.07, 'sine'));
+    if (r % 5) note(s.root + 12 + scale[r % 7], nextAt, 0.3, s.wave === 'sine' ? 0.16 : 0.06, s.wave);
+    if (step % 2) note(98 + r % 6, nextAt, 0.04, 0.05, 'square');
+    nextAt += beat; step++;
+  }
+}
+const gain = () => { if (master) master.gain.value = (state.volume / 127) ** 2; };
+function toggle() {
+  if (!state.connected) return;
+  if (!ac) { ac = new AudioContext(); analyser = ac.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.5; master = ac.createGain(); analyser.connect(master).connect(ac.destination); freq = new Uint8Array(512); gain(); }
+  ac.resume(); state.playing = !state.playing;
+}
+const turn = d => { state.volume = Math.max(0, Math.min(127, state.volume + d * 4)); gain(); ui.volumeT = 1.5; document.querySelector('.knob').style.transform = `rotate(${(state.volume - 64) * 2.1}deg)`; };
+const go = d => { if (state.connected) load(d < 0 && state.pos > 3000 ? cur : cur + d); };
+const $ = id => document.getElementById(id);
+$('knob').onclick = toggle; $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('knob').addEventListener('wheel', e => { e.preventDefault(); turn(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+$('bt').onclick = () => { state.connected = !state.connected; state.playing = false; $('bt').textContent = state.connected ? 'Disconnect phone' : 'Connect phone'; };
+addEventListener('keydown', e => {
+  const f = { ' ': toggle, ArrowLeft: () => go(-1), ArrowRight: () => go(1), ArrowUp: () => turn(1), ArrowDown: () => turn(-1) }[e.key];
+  if (f) { e.preventDefault(); f(); }
+});
+load(0);
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.1, (t - last) / 1000); last = t;
+  if (state.playing) { state.pos += dt * 1000; if (state.pos >= state.dur) go(1); }
+  synth();
+  if (analyser) { analyser.getByteFrequencyData(freq); const E = [1, 3, 5, 8, 13, 22, 38, 70, 160]; for (let b = 0; b < BARS; b++) { let m = 0; for (let i = E[b]; i < E[b + 1]; i++) m = Math.max(m, freq[i]); state.bars[b] = Math.max(0, (m - 60) / 170); } }
+  render(state, dt); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

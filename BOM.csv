@@ -1,0 +1,12 @@
+Item,Part,Qty,Unit price (USD),Total (USD),Link,Notes
+1,ESP32 dev board; WROOM-32; 30 pins; USB-C,1,9.58,9.58,https://ar.aliexpress.com/item/1005006863895185.html,AED 35.19 each; option: Type C; must be a classic ESP32, not S3 or C3
+2,2.8in ILI9341 SPI screen 320x240,1,4.90,4.90,https://ar.aliexpress.com/item/1005006623369442.html,AED 18.00 each; option: without touch-2.8
+3,MAX98357A I2S amplifier,1,1.08,1.08,https://ar.aliexpress.com/item/1005007629020891.html,AED 3.98 each; option: 1PCS
+4,Speaker 40 mm 4 ohm 3 W,1,3.02,3.02,https://ar.aliexpress.com/item/1005009979197194.html,AED 11.10 each; option: 4R3W 40mm
+5,Rotary encoder KY-040 with knob,1,2.33,2.33,https://ar.aliexpress.com/item/1005012374134834.html,AED 8.57 each; option: 1 PCS
+6,12 mm push button with wires,2,1.67,3.34,https://ar.aliexpress.com/item/1005009203401227.html,AED 6.13 each; option: 20cm line
+7,Female-to-female jumper wires 20 cm (40 pcs),1,2.68,2.68,https://ar.aliexpress.com/item/1005009533903770.html,AED 9.86 each
+8,M3 x 6 mm self-tapping screws (50 pcs),1,1.13,1.13,https://ar.aliexpress.com/item/1005006918769111.html,AED 4.16 each; options: 50pcs M3 + 6mm; uses 8
+9,3D-printed case (2 parts),1,3.00,3.00,,Filament estimate
+10,Shipping,1,0.00,0.00,,Listings show free shipping to the UAE
+,Total including shipping,,,31.06,,1 USD = 3.6725 AED
