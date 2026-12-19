@@ -25,6 +25,17 @@ Your phone connects to it like any Bluetooth speaker, so it works with Spotify o
 - It shows the song name, the artist and the time.
 - It remembers the volume and reconnects to your phone by itself.
 
+## How it works
+
+1. The phone sends the music to the ESP32 over Bluetooth.
+2. The ESP32 passes the sound to a small amplifier, which drives the speaker.
+3. The phone also sends the song name, the artist, the length and how far in the song is. That's what the screen shows.
+4. The knob and buttons send commands back to the phone, like pause and next song.
+
+The screen is drawn at 160 × 120 and then doubled to 320 × 240, which gives it the chunky pixel look. The record turns at 33 rpm, like a real one. The song's name picks one of 6 colour sets and 4 label patterns, so a song always looks the same when it comes back on.
+
+It uses a classic ESP32 because the newer S3 and C3 boards can't receive music over Bluetooth.
+
 ## Controls
 
 | Control | What it does |
@@ -33,6 +44,8 @@ Your phone connects to it like any Bluetooth speaker, so it works with Spotify o
 | Press the knob | Play or pause |
 | Left button | Previous song |
 | Right button | Next song |
+
+The screen dims if nothing plays for 5 minutes. Use any control or play a song to wake it up.
 
 ## Try it without hardware
 
@@ -65,13 +78,48 @@ You also need a USB-C cable, and a soldering iron for the amplifier pins, the sp
 
 ![Wiring diagram](docs/images/wiring.svg)
 
-The ESP32 doesn't have enough GND and 3V3 pins for every part, so they share them through the mini breadboard. The pins are set in `src/config.h`.
+| Part | Pin | ESP32 |
+|---|---|---|
+| Screen | VCC / GND | 3V3 / GND |
+| | CS | GPIO 5 |
+| | RESET | GPIO 33 |
+| | DC | GPIO 27 |
+| | SDI (MOSI) | GPIO 23 |
+| | SCK | GPIO 18 |
+| | LED | GPIO 32 |
+| Amplifier | VIN / GND | 5V (VIN) / GND |
+| | BCLK | GPIO 26 |
+| | LRC | GPIO 25 |
+| | DIN | GPIO 22 |
+| Knob | + / GND | 3V3 / GND |
+| | CLK | GPIO 16 |
+| | DT | GPIO 17 |
+| | SW | GPIO 21 |
+| Previous button | one wire each | GPIO 19 and GND |
+| Next button | one wire each | GPIO 4 and GND |
+
+The speaker connects to the + and - on the amplifier. The ESP32 doesn't have enough GND and 3V3 pins for every part, so they share them through the mini breadboard. To use different pins, change them in `src/config.h`.
 
 ## Case
 
 ![Inside the case](docs/images/render-inside.png)
 
-The case prints in two parts, a front and a back, from the files in `hardware/stl/`. Check the size of your screen and speaker first, since sellers vary a bit. I haven't test-printed it yet.
+The case looks like a small radio and is 150 × 92 × 42 mm. It prints in two parts:
+
+| File | What it has |
+|---|---|
+| `hardware/stl/case_front.stl` | Screen window, speaker grille, holes for the knob and buttons, USB opening on the side |
+| `hardware/stl/case_back.stl` | Clips for the ESP32, air slots, four screw holes |
+
+Check the size of your screen and speaker first, since sellers vary a bit. The sizes are at the top of `hardware/case.py`. I haven't test-printed it yet.
+
+### Putting it together
+
+1. Solder the pins onto the amplifier and the wires onto the speaker.
+2. Screw the screen to its four pegs with M3 × 6 mm screws. Longer ones can poke through the front.
+3. Glue the speaker into its ring, and fix the knob and buttons with their nuts.
+4. Clip the ESP32 into the back with the USB port facing the opening, and stick the amplifier next to it.
+5. Wire it up and test it before closing the case with the last four screws.
 
 ## 3D model
 
@@ -83,7 +131,35 @@ The full model with all the electronics is `hardware/step/music_player_assembly.
 2. On your phone, connect to the Bluetooth device called "Music Player".
 3. Play something.
 
-It compiles, but it hasn't been tested on real hardware yet. Song names that aren't in English letters show up as "?".
+## If something goes wrong
+
+| Problem | Try this |
+|---|---|
+| The phone can't find it | Make sure the board is a classic ESP32, not an S3 or C3 |
+| The screen is blank | Check the CS, DC, RESET and LED wires |
+| The picture is upside down | Set `TFT_ROTATION` to 3 in `src/config.h` |
+| No sound | Check the BCLK, LRC and DIN wires, and the volume on your phone |
+| One click of the knob jumps two steps | Set `ENC_STEPS_PER_CLICK` to 2 in `src/config.h` |
+| The song name shows "?" | The font only has English letters, so other alphabets don't work yet |
+
+## What's in this repo
+
+| Folder | What's inside |
+|---|---|
+| `src/` | The code for the ESP32 |
+| `simulator/` | The browser version |
+| `hardware/` | The case design, the files to print and the full 3D model |
+| `docs/images/` | Pictures and the wiring diagram |
+| `tools/` | Small scripts that make the pixel font and the wiring diagram |
+
+## What's next
+
+It compiles, but it hasn't been tested on real hardware yet.
+
+- Build it and test it with a phone
+- Add a stand
+- Turn the knob to switch songs, like in my first sketch
+- Show a picture of the artist
 
 ## Credits
 
