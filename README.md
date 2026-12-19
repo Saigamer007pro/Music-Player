@@ -40,7 +40,7 @@ Open `simulator/index.html` in a browser. Click the knob to play, and scroll on 
 
 ## Bill of materials
 
-Also in [BOM.csv](BOM.csv). Prices are from the AliExpress cart, except the screws and filament, which are estimates.
+Also in [BOM.csv](BOM.csv). Prices are from the AliExpress cart, except the screws, filament and shipping, which are estimates.
 
 | # | Part | Qty | Unit price | Total | Link |
 |---|------|-----|-----------|-------|------|
@@ -56,8 +56,8 @@ Also in [BOM.csv](BOM.csv). Prices are from the AliExpress cart, except the scre
 | 10 | Mini breadboard, 170 points | 1 | $1.72 | $1.72 | [AliExpress](https://ar.aliexpress.com/item/1005008325506901.html) |
 | 11 | M3 x 6 mm self-tapping screws | 1 | $1.13 | $1.13 | [AliExpress](https://ar.aliexpress.com/item/1005006918769111.html) |
 | 12 | 3D-printed case | 1 | $3.00 | $3.00 | printed from `hardware/stl/` |
-| 13 | Shipping | 1 | $0.00 | $0.00 | free on these listings |
-| | **Total including shipping** | | | **$35.70** | |
+| 13 | Shipping (estimate) | 1 | $15.00 | $15.00 | |
+| | **Total including shipping** | | | **$50.70** | |
 
 You also need a USB-C cable, and a soldering iron for the amplifier pins, the speaker and the button wires.
 
